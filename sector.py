@@ -16,7 +16,15 @@ def read_number(prompt, valid, message):
 
 def sector_area(radius, angle):
     # The sector covers angle / 360 of the full circle.
-    return (angle / 360) * math.pi * radius * radius
+    # Dividing a tiny angle first can erase a representable result.
+    # Keep powers of two separate until the final rounding step.
+    r, radius_exp = math.frexp(radius)
+    a, angle_exp = math.frexp(angle)
+    coefficient = (a / 360) * math.pi * r * r
+    try:
+        return math.ldexp(coefficient, angle_exp + 2 * radius_exp)
+    except OverflowError:
+        return math.copysign(math.inf, coefficient)
 
 
 def calculate():
