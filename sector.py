@@ -66,4 +66,10 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except EOFError:
+        print("\nGoodbye!")
+    except KeyboardInterrupt:
+        print("\nCalculation cancelled.")
+        raise SystemExit(130) from None
