@@ -27,6 +27,26 @@ i{position:fixed;z-index:-1;bottom:-5px;width:3px;height:3px;background:#ffd48b;
 @keyframes rise{0%,100%{opacity:0}30%,70%{opacity:.9}100%{transform:translate(60px,-100vh)}}
 .paused i{animation-play-state:paused}
 @media(max-width:850px){main{padding:20px 4vw}section{flex-direction:column;margin-top:26vh}article{width:min(100%,440px)}body:before{background:linear-gradient(transparent 20%,#080a0b 55%),url(lantern.png) center top/auto 60vh no-repeat}footer{font-size:9px}header{align-items:start}h1{font-size:30px}}
+article{
+ position:relative;container-type:inline-size;padding:32px clamp(23px,2.2vw,31px);
+ border:2px solid transparent;border-radius:16px;outline:1px solid #ad804a99;outline-offset:-10px;
+ background:linear-gradient(145deg,#182226,#0a0e10 80%) padding-box,
+ linear-gradient(130deg,#93622c,#ffe1a0 15%,#956432 34%,#553816 53%,#edbd69 80%,#845326) border-box;
+ box-shadow:inset 0 0 25px #be82211a,0 15px 45px #000a,0 0 0 2px #100d09
+}
+article:before,article:after{content:"";position:absolute;pointer-events:none}
+article:before{
+ inset:7px;
+ background:url("corner.svg") left top no-repeat,url("corner-right.svg") right top no-repeat;
+}
+article:after{
+ inset:7px;transform:scaleY(-1);
+ background:url("corner.svg") left top no-repeat,url("corner-right.svg") right top no-repeat
+}
+.line{gap:6px;flex-wrap:wrap}
+h2{font-size:clamp(18px,8cqw,26px)}
+#reset{padding:7px 10px;font-size:12px;color:#ffda94}
+aside{border-color:#99703e;background:linear-gradient(115deg,#62411d45,#231e1780)}
 </style>
 <main>
 <header><div><small>✦ &nbsp; DBM10143 · Geometry</small><h1>Area of a Sector</h1></div><button id="motion">Pause sparks</button></header>
@@ -86,3 +106,4 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches)motion.click()
 draw()
 </script>
 </html>
+
