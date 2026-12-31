@@ -1,7 +1,7 @@
 """Interactive sector calculator. Run with Python 3 and Tkinter."""
 import math
 import tkinter as tk
-from sector import sector_area
+from sector import sector_area, sector_percent
 from landscape import NightSky
 
 NAVY = "#ffedca"
@@ -108,7 +108,7 @@ class Calculator:
             return
         value = f"{area:,.2f}" if 0.005 <= area < 1e6 else f"{area:.5g}"
         self.answer.config(text=value + " units²")
-        self.steps.config(text=f"({a:g} / 360) × π × {r:g}²")
+        self.steps.config(text=f"({a} / 360) × π × {r}²")
         if min(w, h) < 150:
             return
         # Fit the circle to the window. Tk angles start at the right and increase counterclockwise.
@@ -127,9 +127,15 @@ class Calculator:
         c.create_oval(x-4, y-4, x+4, y+4, fill=NAVY, outline="")
         c.create_rectangle(x+d/4-14, y+5, x+3*d/4+14, y+29, fill="#11191d", outline="")
         c.create_text(x+d/2, y+17, text=f"r = {r:g}", fill=NAVY, font=("Segoe UI", 11, "bold"))
-        c.create_rectangle(x-150, y-d-51, x+150, y-d-17, fill="#11191d", outline="#886738")
-        c.create_text(x, y-d-34, text=f"θ = {a:g}°   ·   {a/360:.2%} of a circle",
-                      fill="#ffda94", font=("Segoe UI", 13, "bold"))
+        # Fit the label to the rendered text, including inequality signs.
+        angle = f"= {a:g}"
+        if a < 360 and angle == "= 360":
+            angle = "<360"
+        caption = c.create_text(x, y-d-34, text=f"θ {angle}°   ·   {sector_percent(a)} of a circle",
+                                fill="#ffda94", font=("Segoe UI", 13, "bold"))
+        left, top, right, bottom = c.bbox(caption)
+        backing = c.create_rectangle(left-8, top-4, right+8, bottom+4, fill="#11191d", outline="#886738")
+        c.tag_lower(backing, caption)
         c.create_text(x, h-27, text="Shaded sector  •  Diagram scaled to fit",
                       fill="#ffda94", font=("Segoe UI", 10))
 
