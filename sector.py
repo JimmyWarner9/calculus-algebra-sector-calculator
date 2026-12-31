@@ -27,6 +27,16 @@ def sector_area(radius, angle):
         return math.copysign(math.inf, coefficient)
 
 
+def sector_percent(angle):
+    """Keep the endpoints distinct even when a partial sector rounds to one."""
+    percent = f"{angle / 360:.2%}"
+    if angle > 0 and percent == "0.00%":
+        return "<0.01%"
+    if angle < 360 and percent == "100.00%":
+        return ">99.99%"
+    return percent
+
+
 def calculate():
     radius = read_number("Radius: ", lambda r: r > 0,
                          "Enter a positive number for the radius.")
