@@ -1,8 +1,10 @@
 # Area of a Sector
 
+[Open the live calculator](https://sector-calculator.vercel.app/)
+
 DBM10143 Calculus & Algebra class side project built with Python and Tkinter.
 
-Enter a positive radius and a central angle from 0° to 360°. The shaded sector, circle percentage and area update as you type. The circle scales to fit the window. Use **Pause sky** to freeze the animated stars during a presentation.
+Enter a positive radius and a central angle from 0° to 360°. The shaded sector, circle percentage and area update as you type. The circle scales to fit the window. Use **Pause sparks** to freeze the floating sparks during a presentation.
 
 ## Run
 
@@ -19,4 +21,4 @@ A sector occupies θ / 360° of a circle, so its area is **A = (θ / 360°) × �
 | 10 | 270° | 235.62 |
 | 10 | 360° | 314.16 |
 
-The original landscape in `landscape.py` uses Tkinter canvas shapes. No external artwork or third-party Python packages are required.
+

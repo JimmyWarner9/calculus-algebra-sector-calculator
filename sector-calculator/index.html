@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Area of a Sector · DBM10143</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080a0b;color:#ffedca;font:16px system-ui}
+body:before{content:"";position:fixed;inset:0;background:linear-gradient(0deg,#070809bb,transparent 60%),url(lantern.png) center top/cover;z-index:-2}
+main{max-width:1520px;margin:auto;padding:4vh 4vw;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;gap:32px}
+header,section,footer,.line{display:flex;justify-content:space-between;align-items:center;gap:12px}
+small,footer{font:600 11px system-ui;letter-spacing:2px;color:#edbe79;text-transform:uppercase}
+h1,h2,output{font:normal clamp(32px,4vw,58px) Georgia;margin:8px 0;text-shadow:0 2px 12px black}
+h2{font-size:26px}article{background:linear-gradient(145deg,#172024f5,#0b0e11fa);border:1px solid #b78545;border-radius:18px;outline:1px solid #b7884659;outline-offset:-7px;padding:30px;width:min(32vw,365px);box-shadow:0 18px 60px #0009}
+label{display:block;font-size:14px;margin:17px 0 7px}
+input,button{font:inherit;color:inherit;background:#090e12;border:1px solid #886738;border-radius:8px;padding:12px 15px}
+input[type=number]{width:100%;font:22px Georgia;box-shadow:inset 0 3px 9px #0007}
+input:focus{outline:2px solid #f8cb80}input[type=range]{width:100%;accent-color:#f2bc65;padding:0;margin:15px 0}
+button{cursor:pointer;font-size:13px}button:hover{border-color:#ffde98;background:#30261b}
+.primary{width:100%;background:linear-gradient(110deg,#bd833f,#ffdfa0,#d69c50);color:#201305;font-weight:bold;font-size:16px}
+.primary:hover{background:#ffdf9f}
+aside{background:#eab8630d;border:1px solid #c994505e;border-radius:10px;padding:15px;margin-top:18px}
+output{display:block;font-size:clamp(23px,2.2vw,34px);color:#ffda94;overflow-wrap:anywhere}
+#steps{font:15px Georgia;color:#dcc7ab;overflow-wrap:anywhere}
+figure{margin:0;text-align:center}svg{display:block;width:100%;margin:auto;max-width:320px}
+figcaption{font:22px Georgia;color:#ffda94}p{font:18px Georgia;margin:12px 0 0}
+i{position:fixed;z-index:-1;bottom:-5px;width:3px;height:3px;background:#ffd48b;border-radius:100%;box-shadow:0 0 8px #ffac31;animation:rise 12s linear infinite}
+@keyframes rise{0%,100%{opacity:0}30%,70%{opacity:.9}100%{transform:translate(60px,-100vh)}}
+.paused i{animation-play-state:paused}
+@media(max-width:850px){main{padding:20px 4vw}section{flex-direction:column;margin-top:26vh}article{width:min(100%,440px)}body:before{background:linear-gradient(transparent 20%,#080a0b 55%),url(lantern.png) center top/auto 60vh no-repeat}footer{font-size:9px}header{align-items:start}h1{font-size:30px}}
+</style>
+<main>
+<header><div><small>✦ &nbsp; DBM10143 · Geometry</small><h1>Area of a Sector</h1></div><button id="motion">Pause sparks</button></header>
+<section>
+<article>
+<div class="line"><h2>Measurements</h2><button id="reset">Reset</button></div>
+<form>
+<label for="radius">Radius (units)</label><input id="radius" type="number" step="any" min="0" value="10" required>
+<label for="angle">Central angle (0–360°)</label><input id="angle" type="number" step="any" min="0" max="360" value="120" required>
+<input type="range" aria-label="Adjust angle" id="slider" min="0" max="360" value="120">
+<button class="primary">Calculate area</button>
+</form>
+<aside><small>Sector area</small><output id="answer"></output><div id="steps"></div></aside>
+</article>
+<article><figure><small>✧ &nbsp; Sector diagram &nbsp; ✧</small>
+<svg viewBox="-150 -150 300 300" role="img" aria-label="Sector shaded in gold">
+<defs><radialGradient id="light"><stop stop-color="#ffedb1"/><stop offset="1" stop-color="#d49236"/></radialGradient></defs>
+<g stroke="#bd904b" fill="none"><circle r="136"/><circle r="128" stroke-width="7" stroke-dasharray="1 5.702"/><circle r="116" fill="#142931"/></g>
+<path id="slice" fill="url(#light)" stroke="#ffe3a9" stroke-width="1.5"/>
+<path d="M0 0H116" stroke="white" stroke-width="2"/><circle r="4" fill="white"/>
+<rect x="12" y="6" width="95" height="23" rx="6" fill="#101519"/><text id="measure" x="59" y="22" text-anchor="middle" fill="#fff1cb" font-size="13"/>
+</svg>
+<figcaption id="caption"></figcaption>
+<aside><small>Formula</small><p>A = (θ / 360°) × π × r²</p></aside>
+</figure></article>
+</section>
+<footer>Calculus &amp; Algebra <span>✦</span> Diagram scaled to fit</footer>
+</main>
+<script>
+const get=id=>document.getElementById(id)
+const radius=get('radius'),angle=get('angle'),slider=get('slider'),motion=get('motion')
+function draw(){
+ const r=radius.valueAsNumber,a=angle.valueAsNumber,t=a*Math.PI/180
+ const area=(a/360)*Math.PI*r*r
+ const valid=r>0&&a>=0&&a<=360&&Number.isFinite(area)&&(a===0||area>0)
+ get('answer').textContent=valid?((area>=1e6||area>0&&area<.005)?area.toExponential(4):area.toFixed(2))+' units²':'—'
+ get('steps').textContent=valid?'('+a+' / 360) × π × '+r+'²':'Use a positive radius and 0–360°. Check the number size.'
+ get('caption').textContent=valid?a+'° · '+(a/3.6).toFixed(2)+'% of a circle':'—'
+ get('measure').textContent=valid?'r = '+Number(r.toPrecision(5)):'—'
+ if(valid)slider.value=a
+ get('slice').setAttribute('d',!valid||a===0?'':a===360?'M116 0A116 116 0 1 0 -116 0A116 116 0 1 0 116 0Z':
+ 'M0 0H116A116 116 0 '+Number(a>180)+' 0 '+116*Math.cos(t)+' '+(-116*Math.sin(t))+'Z')
+}
+slider.oninput=()=>{angle.value=slider.value;draw()}
+radius.oninput=angle.oninput=draw
+document.forms[0].onsubmit=e=>{e.preventDefault();draw()}
+get('reset').onclick=()=>{document.forms[0].reset();draw()}
+for(let n=0;n<65;n++){
+ const s=document.createElement('i')
+ s.style.left=Math.random()*98+'%'
+ s.style.animationDuration=8+Math.random()*14+'s'
+ s.style.animationDelay=-Math.random()*22+'s'
+ document.body.append(s)
+}
+motion.onclick=()=>motion.textContent=document.body.classList.toggle('paused')?'Play sparks':'Pause sparks'
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)motion.click()
+draw()
+</script>
+</html>
