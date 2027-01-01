@@ -101,6 +101,8 @@ class Calculator:
             self.answer.config(text="—")
             self.steps.config(text="Enter a positive radius and an angle from 0° to 360°.")
             return
+        if a == 0:
+            a = 0.0  # Keep signed zero out of the result, formula and diagram.
         area = sector_area(r, a)
         if not math.isfinite(area) or (a > 0 and area == 0):
             self.answer.config(text="Out of range")
