@@ -43,12 +43,15 @@ def calculate():
     angle = read_number("Central angle in degrees: ", lambda a: 0 <= a <= 360,
                         "Enter an angle from 0 to 360 degrees.")
 
+    if angle == 0:
+        angle = 0.0  # Normalize signed zero for the formula and result.
     area = sector_area(radius, angle)
     if not math.isfinite(area) or (area == 0 and angle > 0):
         print("Result outside the supported range. Try a different unit.")
         return
 
     print(f"A = ({angle} / 360) x pi x {radius}^2")
+    print(f"Share of circle = {sector_percent(angle)}")
     result = f"{area:.2f}" if 0.005 <= area < 1e12 else f"{area:.6g}"
     print(f"Sector area = {result} square units")
 
