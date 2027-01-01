@@ -27,6 +27,16 @@ class TerminalTests(unittest.TestCase):
         self.assertIn("Enter an angle", output)
         self.assertIn("Sector area = 78.54 square units", output)
 
+    def test_circle_share_and_signed_zero(self):
+        for angle, share in [("-0", "0.00%"), ("0.001", "<0.01%"),
+                             ("90", "25.00%"), ("359.999", ">99.99%"),
+                             ("360", "100.00%")]:
+            with self.subTest(angle=angle):
+                output = self.run_cli(f"1\n10\n{angle}\n3\n")
+                self.assertIn(f"Share of circle = {share}\n", output)
+                if angle == "-0":
+                    self.assertIn("Sector area = 0 square units", output)
+
 
 if __name__ == "__main__":
     unittest.main()
